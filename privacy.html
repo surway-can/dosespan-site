@@ -117,7 +117,7 @@
       <h1>Privacy Policy · 개인정보처리방침</h1>
       <p class="meta">
         Application: <strong>DoseSpan</strong> (<code>com.francisco.dosespan</code>) &nbsp;|&nbsp;
-        Last Updated: <strong>November 28, 2026</strong>
+        Last Updated: <strong>November 29, 2026</strong>
       </p>
       <nav class="nav" aria-label="Language and navigation">
         <a href="#english">English</a>
@@ -139,18 +139,18 @@
         <li><strong>Personal Records:</strong> Medication schedules, injection timestamps, injection sites, container stock counts/amounts, optional notes, and weight logs you enter are stored exclusively on your device using local application storage.</li>
         <li><strong>Home Screen Widget:</strong> If you enable the DoseSpan home screen widget, read-only summary text (remaining stock, next scheduled calendar date, and update timestamp) is stored locally on your device for widget rendering only.</li>
         <li><strong>Cloud Backup Disabled on Android:</strong> Android Auto Backup is disabled (<code>android:allowBackup="false"</code>) so your medication logs are not automatically uploaded by DoseSpan to third-party cloud backup servers.</li>
-        <li><strong>User-Initiated Export &amp; Import:</strong> Only when you explicitly choose <em>Export JSON</em> or <em>Export CSV</em> inside the app does DoseSpan create a temporary export file in local cache and open your device's system share sheet so you choose where to save or send it.</li>
+        <li><strong>User-Initiated Export &amp; Import:</strong> Only when you explicitly choose <em>Export JSON</em> or <em>Export CSV</em> inside the app does DoseSpan create a temporary export file in local app cache and open your device's system share sheet so you choose where to save or send it. Temporary exported files remain in app cache for up to 24 hours so receiving apps (such as email or cloud drive apps) can finish reading the attachment, and are automatically pruned on subsequent app launches after 24 hours (or immediately when you tap <em>Delete All Data</em>).</li>
       </ul>
 
       <h3>3. Device Permissions</h3>
       <ul>
-        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code>):</strong> Used strictly on-device to schedule local dose reminders that you explicitly configure. By default, lock-screen notification text hides medication names, dosages, and stock quantities ("Private Lock-Screen Text").</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code>):</strong> Used strictly on-device to schedule local dose reminders that you explicitly configure. By default, lock-screen notification text hides medication names, dosages, and stock quantities ("Private Lock-Screen Text"), and the Home Screen widget also hides <code>mg</code> quantities while Private mode is enabled.</li>
         <li>DoseSpan does not access your contacts, camera, microphone, precise location, HealthKit, or Health Connect.</li>
       </ul>
 
-      <h3>4. In-App Purchases &amp; Anonymous Receipt Verification</h3>
+      <h3>4. In-App Purchases &amp; Anonymous Entitlement Sync (RevenueCat)</h3>
       <p>
-        Optional Pro unlock purchases and purchase restorations are processed directly by Apple App Store or Google Play Store, and verified via RevenueCat using an anonymous app user identifier and store purchase receipt (used strictly for app functionality, subscription/entitlement analytics, and fraud prevention). DoseSpan never receives your credit card or billing details, and never attaches or transmits your medication, injection, or weight logs to RevenueCat or any external server.
+        Pro unlock purchases and automatic cross-device purchase restorations are processed by Apple App Store or Google Play Store and verified via <strong>RevenueCat</strong>. On app launch and foreground resume (for both Free and Pro users), RevenueCat initializes with an anonymous App User ID, store purchase/entitlement status, and basic app/device metadata strictly for <strong>app functionality, anonymous purchase/entitlement analytics, and fraud prevention</strong> (never for advertising or cross-app tracking). DoseSpan never receives your credit card or billing details, and never attaches or transmits your medication, injection, or weight logs to RevenueCat or any external server.
       </p>
 
       <h3>5. Data Retention &amp; How to Delete Your Data</h3>
@@ -158,7 +158,7 @@
         All health, injection, and weight records remain exclusively on your device (note: on Android 12+, device-to-device cable/local transfer may still be controlled by your OS manufacturer's migration tool). You can delete your data at any time:
       </p>
       <ul>
-        <li><strong>On-device logs:</strong> Delete individual injection or weight entries directly in the <strong>History</strong> tab inside DoseSpan, or permanently erase all local data by clearing App Storage in device Settings or uninstalling DoseSpan.</li>
+        <li><strong>On-device logs &amp; local snapshots:</strong> Delete individual injection or weight entries in the <strong>Logs</strong> tab, tap <strong>Alerts &amp; Settings → Delete All Data</strong> to permanently erase all local logs, container settings, restore snapshots, backup keys, and cached export files, or uninstall DoseSpan.</li>
         <li><strong>Anonymous purchase/entitlement records:</strong> To request deletion of anonymous RevenueCat purchase/entitlement metadata associated with your installation, email <a href="mailto:dosespan@icloud.com">dosespan@icloud.com</a> with your store order receipt ID (note that Apple/Google retain statutory billing records under their own store policies).</li>
       </ul>
 
@@ -192,18 +192,18 @@
         <li><strong>기기 내 로컬 저장 기록:</strong> 사용자가 직접 입력한 약물 일정, 주사 일시·용량·부위, 용기 잔량, 메모, 체중 기록은 오직 사용자 기기 내부 저장소에만 보관됩니다.</li>
         <li><strong>홈 화면 위젯:</strong> 사용자가 위젯을 추가한 경우 남은 횟수/용량, 다음 예정일, 갱신 시각 요약 정보가 기기 내부 위젯 저장소에만 읽기 전용으로 기록됩니다.</li>
         <li><strong>Android 자동 백업 비활성화:</strong> 민감한 기록이 의도치 않게 외부 클라우드에 자동 업로드되지 않도록 Android 자동 백업을 비활성화(<code>android:allowBackup="false"</code>)했습니다.</li>
-        <li><strong>수동 백업 및 내보내기:</strong> 사용자가 직접 <em>JSON 백업</em> 또는 <em>CSV 내보내기</em>를 누른 경우에만 기기 내 임시 파일을 생성해 운영체제 공유 시트를 호출하며, 저장 위치와 공유 대상은 전적으로 사용자가 선택합니다.</li>
+        <li><strong>수동 백업 및 내보내기:</strong> 사용자가 직접 <em>JSON 백업</em> 또는 <em>CSV 내보내기</em>를 누른 경우에만 기기 내 앱 캐시에 임시 파일을 생성해 운영체제 공유 시트를 호출합니다. 이메일·클라우드 등 수신 앱이 첨부 파일을 안정적으로 읽을 수 있도록 임시 내보내기 파일은 앱 캐시에 최대 24시간 보관된 뒤 다음 앱 실행 시 자동 삭제됩니다(<em>모든 데이터 삭제</em> 실행 시 즉시 삭제).</li>
       </ul>
 
       <h3>3. 앱 접근 권한 안내</h3>
       <ul>
-        <li><strong>알림 및 정확한 알람 권한(<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code>):</strong> 사용자가 직접 설정한 투약 예정 시각에 기기 로컬 알림을 울리기 위해서만 사용됩니다. 기본 설정으로 잠금화면 알림에 약물명·용량·잔량을 숨기는 비공개 알림 문구가 적용됩니다.</li>
+        <li><strong>알림 및 정확한 알람 권한(<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code>):</strong> 사용자가 직접 설정한 투약 예정 시각에 기기 로컬 알림을 울리기 위해서만 사용됩니다. 기본 설정으로 잠금화면 알림에 약물명·용량·잔량을 숨기는 비공개 알림 문구가 적용되며, 비공개 모드에서는 홈 화면 위젯에서도 <code>mg</code> 용량 표기를 숨깁니다.</li>
         <li>DoseSpan은 연락처, 카메라, 마이크, 위치정보, Apple 건강(HealthKit), Android 헬스 커넥트(Health Connect) 데이터에 접근하지 않습니다.</li>
       </ul>
 
-      <h3>4. 인앱 결제 및 익명 영수증 검증</h3>
+      <h3>4. 인앱 결제 및 익명 권한 동기화 (RevenueCat)</h3>
       <p>
-        선택 사항인 Pro 잠금 해제 결제 및 구매 내역 복원은 Apple App Store 및 Google Play 스토어 결제 시스템을 통해 처리되며, 권한 확인·결제 분석 및 부정 사용 방지를 위해 익명 앱 사용자 ID와 스토어 영수증 정보가 RevenueCat을 통해 암호화 검증됩니다. 개발자는 사용자의 카드번호 등 결제 수단 정보를 전달받지 않으며, 투약·주사·체중 기록은 결제 검증 서버나 어떠한 외부 서버로도 절대 전송되지 않습니다.
+        Pro 잠금 해제 결제 및 기기 간 자동 구매 복원은 Apple App Store 및 Google Play 스토어 결제 시스템과 <strong>RevenueCat</strong>을 통해 처리됩니다. 무료·유료 사용자 모두 앱 실행 및 포그라운드 복귀 시 다른 기기 구매 자동 복원·권한 확인·익명 결제 분석·부정 사용 방지 목적으로 RevenueCat SDK가 초기화되어 익명 앱 사용자 ID, 구매 권한 상태 및 기본 앱/기기 메타데이터를 암호화 검증합니다(광고·타사 앱 추적에 절대 사용하지 않음). 개발자는 카드번호 등 결제 수단에 접근하지 않으며, 투약·주사·체중 기록은 RevenueCat이나 어떠한 외부 서버로도 절대 전송되지 않습니다.
       </p>
 
       <h3>5. 데이터 보관 기간 및 파기(삭제) 방법</h3>
@@ -211,7 +211,7 @@
         모든 건강·투약·체중 기록은 사용자 기기 내부에만 저장됩니다(단, Android 12 이상 일부 제조사의 기기 간 직접 전송은 OS 이관 설정의 영향을 받을 수 있습니다). 사용자는 언제든 직접 데이터를 삭제할 수 있습니다.
       </p>
       <ul>
-        <li><strong>기기 내 건강·투약 기록:</strong> 앱 내 <strong>기록 · 설정</strong> 탭에서 개별 기록을 삭제하거나, 기기 설정에서 DoseSpan 앱 저장공간 삭제 또는 앱 언인스톨 시 즉시 영구 파기됩니다.</li>
+        <li><strong>기기 내 건강·투약 기록 및 스냅샷:</strong> 앱 내 <strong>기록</strong> 탭에서 개별 기록을 삭제하거나, <strong>알림 · 설정 → 모든 데이터 삭제</strong>를 눌러 모든 로컬 기록, 용기 설정, 복원 스냅샷, 백업 키, 임시 내보내기 캐시 파일을 즉시 영구 파기할 수 있습니다(앱 삭제 시에도 영구 파기).</li>
         <li><strong>익명 인앱 결제 영수증 기록:</strong> RevenueCat에 보관된 익명 구매·권한 검증 기록의 삭제를 원하실 경우 스토어 주문번호와 함께 <a href="mailto:dosespan@icloud.com">dosespan@icloud.com</a>으로 요청해 주시면 처리해 드립니다(Apple/Google 스토어 자체의 법정 결제 영수증은 각 스토어 정책을 따릅니다).</li>
       </ul>
 
